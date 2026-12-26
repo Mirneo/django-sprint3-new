@@ -3,6 +3,7 @@ from django.contrib.auth import get_user_model
 
 User = get_user_model()
 
+
 class Category(models.Model):
     title = models.CharField(
         max_length=256,
@@ -38,8 +39,15 @@ class Category(models.Model):
 
 class Location(models.Model):
     name = models.CharField(max_length=256, verbose_name='Название места')
-    is_published = models.BooleanField(default=True, verbose_name='Опубликовано')
-    created_at = models.DateTimeField(auto_now_add=True, verbose_name='Добавлено')
+    is_published = models.BooleanField(
+        default=True,
+        verbose_name='Опубликовано'
+    )
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name='Добавлено'
+    )
+
     class Meta:
         verbose_name = 'местоположение'
         verbose_name_plural = 'Местоположения'
@@ -58,8 +66,14 @@ class Post(models.Model):
             'можно делать отложенные публикации.'
         )
     )
-    is_published = models.BooleanField(default=True, verbose_name='Опубликовано')
-    created_at = models.DateTimeField(auto_now_add=True, verbose_name='Добавлено')
+    is_published = models.BooleanField(
+        default=True,
+        verbose_name='Опубликовано'
+    )
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name='Добавлено'
+    )
     author = models.ForeignKey(
         User,
         on_delete=models.CASCADE,
@@ -67,7 +81,7 @@ class Post(models.Model):
         verbose_name='Автор публикации'
     )
     location = models.ForeignKey(
-        Location, 
+        Location,
         on_delete=models.SET_NULL,
         null=True,
         blank=True,
@@ -91,10 +105,21 @@ class Post(models.Model):
     def __str__(self):
         return self.title
 
+
 class User(models.Model):
-    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name='profile'
+    )
     bio = models.TextField(blank=True)
-    location = models.ForeignKey(Location, on_delete=models.SET_NULL, null=True, blank=True, related_name='users')
+    location = models.ForeignKey(
+        Location,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='users'
+    )
 
     class Meta:
         verbose_name = 'Профиль пользователя'

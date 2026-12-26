@@ -1,4 +1,3 @@
-from django.http import Http404
 from django.shortcuts import render, get_object_or_404
 from django.utils import timezone
 from .models import Category, Post
@@ -47,16 +46,18 @@ posts = [
     },
 ]
 
+
 def get_current_time():
     """Возвращает текущее время в часовом поясе проекта."""
     return timezone.now()
+
 
 def index(request):
     posts = Post.objects.filter(
         pub_date__lte=get_current_time(),
         is_published=True,
         category__is_published=True,
-    ).order_by('-pub_date')[:5] 
+    ).order_by('-pub_date')[:5]
     return render(request, 'blog/index.html', {'posts': posts})
 
 
