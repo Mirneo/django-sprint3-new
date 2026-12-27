@@ -3,10 +3,27 @@ from django.contrib.auth import get_user_model
 
 User = get_user_model()
 
+MAX_LENGTH = 256
 
-class Category(models.Model):
+
+class PublishedModel(models.Model):
+    is_published = models.BooleanField(
+        default=True,
+        help_text='Снимите галочку, чтобы скрыть публикацию.',
+        verbose_name='Опубликовано'
+    )
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name='Добавлено'
+    )
+
+    class Meta:
+        abstract = True
+
+
+class Category(PublishedModel):
     title = models.CharField(
-        max_length=256,
+        max_length=MAX_LENGTH,
         verbose_name='Заголовок',
         help_text='Введите название категории'
     )
@@ -19,15 +36,6 @@ class Category(models.Model):
         ),
         verbose_name='Идентификатор'
     )
-    is_published = models.BooleanField(
-        default=True,
-        help_text='Снимите галочку, чтобы скрыть публикацию.',
-        verbose_name='Опубликовано'
-    )
-    created_at = models.DateTimeField(
-        auto_now_add=True,
-        verbose_name='Добавлено'
-    )
 
     class Meta:
         verbose_name = 'категория'
@@ -37,15 +45,10 @@ class Category(models.Model):
         return self.title
 
 
-class Location(models.Model):
-    name = models.CharField(max_length=256, verbose_name='Название места')
-    is_published = models.BooleanField(
-        default=True,
-        verbose_name='Опубликовано'
-    )
-    created_at = models.DateTimeField(
-        auto_now_add=True,
-        verbose_name='Добавлено'
+class Location(PublishedModel):
+    name = models.CharField(
+        max_length=MAX_LENGTH,
+        verbose_name='Название места'
     )
 
     class Meta:
@@ -56,8 +59,11 @@ class Location(models.Model):
         return self.name
 
 
-class Post(models.Model):
-    title = models.CharField(max_length=256, verbose_name='Заголовок')
+class Post(PublishedModel):
+    title = models.CharField(
+        max_length=MAX_LENGTH,
+        verbose_name='Заголовок'
+    )
     text = models.TextField(verbose_name='Текст')
     pub_date = models.DateTimeField(
         verbose_name='Дата и время публикации',
@@ -65,14 +71,6 @@ class Post(models.Model):
             'Если установить дату и время в будущем — '
             'можно делать отложенные публикации.'
         )
-    )
-    is_published = models.BooleanField(
-        default=True,
-        verbose_name='Опубликовано'
-    )
-    created_at = models.DateTimeField(
-        auto_now_add=True,
-        verbose_name='Добавлено'
     )
     author = models.ForeignKey(
         User,
@@ -104,26 +102,3 @@ class Post(models.Model):
 
     def __str__(self):
         return self.title
-
-
-class User(models.Model):
-    user = models.OneToOneField(
-        User,
-        on_delete=models.CASCADE,
-        related_name='profile'
-    )
-    bio = models.TextField(blank=True)
-    location = models.ForeignKey(
-        Location,
-        on_delete=models.SET_NULL,
-        null=True,
-        blank=True,
-        related_name='users'
-    )
-
-    class Meta:
-        verbose_name = 'Профиль пользователя'
-        verbose_name_plural = 'Профили пользователей'
-
-    def __str__(self):
-        return self.user.username
