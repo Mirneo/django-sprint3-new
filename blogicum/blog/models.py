@@ -1,9 +1,9 @@
 from django.db import models
 from django.contrib.auth import get_user_model
 
-User = get_user_model()
+from .constants import MAX_LENGTH
 
-MAX_LENGTH = 256
+User = get_user_model()
 
 
 class PublishedModel(models.Model):

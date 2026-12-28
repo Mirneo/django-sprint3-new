@@ -1,0 +1,4 @@
+
+MAX_LENGTH = 256
+
+POSTS_LIMIT = 5

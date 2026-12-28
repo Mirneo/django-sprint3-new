@@ -3,6 +3,8 @@ from django.db.models.functions import Now
 
 from .models import Category, Post
 
+from .constants import POSTS_LIMIT
+
 
 def get_published_posts(manager):
     return manager.filter(
@@ -13,7 +15,7 @@ def get_published_posts(manager):
 
 
 def index(request):
-    posts = get_published_posts(Post.objects)[:5]
+    posts = get_published_posts(Post.objects)[:POSTS_LIMIT]
     return render(request, 'blog/index.html', {'posts': posts})
 
 
